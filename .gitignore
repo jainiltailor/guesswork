@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.vscode/
+.idea/
+.claude/settings.local.json
+
+# Ledgers written while trying the skill out
+.guesswork/

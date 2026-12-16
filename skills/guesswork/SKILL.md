@@ -1,6 +1,6 @@
 ---
 name: guesswork
-description: Before starting a task, lists the guesses the AI would have to make (scope, meaning of words, dates, money, permissions, data shape, failure handling and more), ranks them by the cost of being wrong, asks the user only about the risky ones with a proposed default for each, and records everything in a ledger. Use when the user runs /guesswork, asks what you're assuming, wants a check before starting, or gives a task that is vague, high-stakes or touches money, data or permissions.
+description: Before starting a task, lists the guesses the AI would have to make (scope, meaning of words, dates, money, permissions, data shape, failure handling and more), ranks them by the cost of being wrong, asks the user only about the risky ones with a proposed default for each, records everything in a ledger linked to the code that uses each guess, and checks nothing is left open when the work is done. Use when the user runs /guesswork, asks what you're assuming, wants a check before starting, or gives a task that is vague, high-stakes or touches money, data or permissions.
 ---
 
 # Guesswork
@@ -22,7 +22,7 @@ The task is whatever the user asked for, either after the command (`/guesswork a
 ## Rules
 
 - **Do not start the task** until every guess that needs asking has an answer, unless the user says to go ahead with your defaults.
-- **Write only to `.guesswork/`** in the project root. Change nothing else before the user has answered.
+- **Write only to `.guesswork/`** in the project root until the user has answered. After that, change only what the task needs.
 - **Facts are not guesses.** If the code, docs or the user already settle something, follow it and don't list it.
 - **Be brief.** The user should be able to answer in under a minute.
 
@@ -85,14 +85,54 @@ When the user replies:
 
 Update `.guesswork/ledger.md`, then confirm in one line, for example: "Got it: G1 changed, G4 confirmed."
 
-## Step 7: Do the task
+## Step 7: Do the task, and keep the ledger up to date
 
-Now do the task the user asked for, following every CONFIRMED and ASSUMED guess, and every `Answer` for CHANGED ones. If you notice an important new guess while working, stop and ask about it before going on.
+Now do the task, following every CONFIRMED and ASSUMED guess, and the `Answer` of every CHANGED one. While you work:
 
-When you finish, end your reply with one line: "Guesses used: see `.guesswork/ledger.md`."
+- **Link guesses to code.** When code depends on a guess, add or extend its `Where` line with the file and line, for example `Where: shop/export.py:18, shop/views.py:72`.
+- **Record new guesses.** If you have to guess something new, add it with the next ID. If it meets the asking rule in `references/scoring.md`, stop and ask about it before going on. Otherwise mark it ASSUMED and carry on.
+- **Keep IDs stable.** Never renumber or delete a guess. If a guess turns out not to matter, leave it and say so in `Why`.
+
+## Step 8: Finish
+
+Before saying the task is done, run this skill's checker from the project root:
+
+```bash
+python <path to this skill>/scripts/ledger.py check .guesswork/ledger.md --final
+python <path to this skill>/scripts/ledger.py summary .guesswork/ledger.md
+```
+
+Use `python3` if `python` is not found. If `check` reports a problem, fix the ledger and run it again. If any guess is still OPEN, ask about it now: the task is not finished until nothing is OPEN. If Python is not available, check the same things by reading the ledger yourself.
+
+End your reply with this block, using the summary's numbers:
+
+```markdown
+## Guesswork: done
+
+<total> guesses: <asked> asked (<changed> changed), <assumed> assumed, 0 open.
+Worth a look: <the "Worth a look" lines from the summary, if any>
+
+Change your mind about any guess? Tell me the ID, for example "G3: last 30 days", and I'll update the code.
+```
+
+If the summary lists guesses as "Not linked to code yet", either add their `Where` or, if no code depends on them, say so in one line.
+
+## Changing a guess later
+
+When the user changes a guess after the work is done, for example "G3: last 30 days after all":
+
+1. Set its Status to CHANGED and write their words in `Answer`.
+2. Go to every place in its `Where` line and change the code to follow the new answer.
+3. Run the project's tests, if it has any, and fix anything you broke.
+4. Run the checker again and reply with what changed, file by file.
+
+## Reviewing a ledger
+
+If the user runs `/guesswork review` or asks what was assumed, read `.guesswork/ledger.md`, run the summary, and reply with the CHANGED guesses, the "Worth a look" guesses and anything still OPEN. Check that each `Where` still points at code that uses the guess, and say if any no longer do.
 
 ## When you are unsure
 
 - If the task is tiny and has no real guesses (for example "fix this typo"), say so in one line and just do it.
 - If the user asks for the check only ("what would you assume?"), stop after step 6.
+- If the task is split across several sessions, read the existing ledger first and carry on from it rather than starting a new one.
 - Suggest adding `.guesswork/` to `.gitignore` the first time you create it, unless the user wants to commit the ledger.

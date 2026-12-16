@@ -11,6 +11,8 @@ All notable changes to Guesswork are listed here. Versions follow [Semantic Vers
 - `/guesswork review` to look back at a ledger
 - `ledger.py`: checks a ledger's format and summarises it (plain Python, no packages)
 - Shareable card: `render_card.py` draws `.guesswork/card.svg`, showing every guess by status and the ones you caught
+- 38 tests for the ledger checker, the card and the skill files, run by GitHub Actions on every pull request
+- A demo from a real run, where Guesswork found two gaps that weren't in the request
 
 ## [0.1.0] - 2026-12-16
 

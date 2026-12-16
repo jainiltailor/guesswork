@@ -2,9 +2,11 @@
 
 All notable changes to Guesswork are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-16
 
 ### Added
+- Full README with the asking rules, ledger format, a comparison with similar skills, safety notes and FAQ
+- Contributing guide and an issue template for sharing results
 - Live ledger: while working, the skill links each guess to the code that uses it and records new guesses as they come up
 - Finish check: the task isn't done until no guess is open, with a short summary of what was asked, changed and assumed
 - Change a guess later ("G3: last 30 days") and the skill updates every place that depends on it

@@ -1,5 +1,7 @@
 # Guesswork
 
+[![CI](https://github.com/jainiltailor/guesswork/actions/workflows/ci.yml/badge.svg)](https://github.com/jainiltailor/guesswork/actions/workflows/ci.yml)
+
 See every guess your AI made, before it costs you.
 
 ![A Guesswork card: Claude made 6 guesses, 2 needed you, 2 were wrong. It shows the two guesses the user corrected.](docs/example-card.svg)
@@ -12,7 +14,7 @@ Guesswork is an AI skill that makes those guesses visible:
 2. **During the work:** every new guess goes into a ledger, linked to the code that depends on it.
 3. **At the end:** nothing is finished until every guess is confirmed, changed or knowingly assumed.
 
-> **Almost there:** Guesswork checks guesses before the work, tracks them during it, won't call the task done while any are open, and draws a shareable card. Tests and a demo arrive next.
+> **Almost there:** everything works. Version 1.0 lands with the final docs. See a [real run](docs/demo.md) where it caught two gaps nobody had mentioned.
 
 ## Install
 
@@ -82,7 +84,7 @@ Guesses live in `.guesswork/ledger.md`, in plain Markdown that you can read and 
 - [x] Installable skill: check guesses before the work starts
 - [x] Track guesses during and after the work
 - [x] Shareable guesswork card
-- [ ] Tests, CI and demo
+- [x] Tests, CI and [demo](docs/demo.md)
 
 ## Licence
 

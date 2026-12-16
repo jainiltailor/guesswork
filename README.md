@@ -10,7 +10,7 @@ Guesswork is an AI skill that makes those guesses visible:
 2. **During the work:** every new guess goes into a ledger, linked to the code that depends on it.
 3. **At the end:** nothing is finished until every guess is confirmed, changed or knowingly assumed.
 
-> **Version 0.1:** Guesswork checks guesses before the work starts. Tracking them during the work and the shareable card arrive next.
+> **In progress:** Guesswork checks guesses before the work, tracks them during it, and won't call the task done while any are open. The shareable card arrives next.
 
 ## Install
 
@@ -54,7 +54,18 @@ Using my defaults for the rest (G2, G3, G5, G6): see .guesswork/ledger.md.
 Reply yes to accept all, or correct by ID, for example "G1: last 30 days".
 ```
 
-Answer, and the AI does the task using your answers. Add `.guesswork/` to your `.gitignore` if you don't want to commit the ledger.
+Answer, and the AI does the task using your answers. As it works, it links each guess to the code that depends on it. When it's done, you get a short summary:
+
+```text
+Guesswork: done
+
+6 guesses: 2 asked (2 changed), 4 assumed, 0 open.
+Worth a look: G2 How money is written in the file (risk 4) used in shop/export.py:31
+```
+
+Change your mind later ("G2: write whole pence") and it updates every place that guess is used. Run `/guesswork review` to look back at what was assumed.
+
+Add `.guesswork/` to your `.gitignore` if you don't want to commit the ledger.
 
 ## The ledger
 
@@ -65,7 +76,7 @@ Guesses live in `.guesswork/ledger.md`, in plain Markdown that you can read and 
 - [x] Ledger format and example
 - [x] [Guide to 12 common guess types](skills/guesswork/references/guess-types.md) and [how to score them](skills/guesswork/references/scoring.md)
 - [x] Installable skill: check guesses before the work starts
-- [ ] Track guesses during and after the work
+- [x] Track guesses during and after the work
 - [ ] Shareable guesswork card
 - [ ] Tests, CI and demo
 

@@ -104,6 +104,14 @@ python <path to this skill>/scripts/ledger.py summary .guesswork/ledger.md
 
 Use `python3` if `python` is not found. If `check` reports a problem, fix the ledger and run it again. If any guess is still OPEN, ask about it now: the task is not finished until nothing is OPEN. If Python is not available, check the same things by reading the ledger yourself.
 
+Then draw the shareable card, using your own name (for example Claude) for `--agent`:
+
+```bash
+python <path to this skill>/scripts/render_card.py .guesswork/ledger.md -o .guesswork/card.svg --agent <your name>
+```
+
+If Python is not available, skip the card and say so.
+
 End your reply with this block, using the summary's numbers:
 
 ```markdown
@@ -112,6 +120,7 @@ End your reply with this block, using the summary's numbers:
 <total> guesses: <asked> asked (<changed> changed), <assumed> assumed, 0 open.
 Worth a look: <the "Worth a look" lines from the summary, if any>
 
+Card: `.guesswork/card.svg` (opens in any browser)
 Change your mind about any guess? Tell me the ID, for example "G3: last 30 days", and I'll update the code.
 ```
 
@@ -124,7 +133,7 @@ When the user changes a guess after the work is done, for example "G3: last 30 d
 1. Set its Status to CHANGED and write their words in `Answer`.
 2. Go to every place in its `Where` line and change the code to follow the new answer.
 3. Run the project's tests, if it has any, and fix anything you broke.
-4. Run the checker again and reply with what changed, file by file.
+4. Run the checker again, redraw the card, and reply with what changed, file by file.
 
 ## Reviewing a ledger
 

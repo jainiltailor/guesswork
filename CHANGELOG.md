@@ -10,6 +10,7 @@ All notable changes to Guesswork are listed here. Versions follow [Semantic Vers
 - Change a guess later ("G3: last 30 days") and the skill updates every place that depends on it
 - `/guesswork review` to look back at a ledger
 - `ledger.py`: checks a ledger's format and summarises it (plain Python, no packages)
+- Shareable card: `render_card.py` draws `.guesswork/card.svg`, showing every guess by status and the ones you caught
 
 ## [0.1.0] - 2026-12-16
 

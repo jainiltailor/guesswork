@@ -2,6 +2,8 @@
 
 See every guess your AI made, before it costs you.
 
+![A Guesswork card: Claude made 6 guesses, 2 needed you, 2 were wrong. It shows the two guesses the user corrected.](docs/example-card.svg)
+
 When you give an AI coding agent a task, it fills the gaps with guesses: which time zone, who can see the button, what happens to cancelled orders. Most are fine. A few are expensive, and you only find out after the work is done.
 
 Guesswork is an AI skill that makes those guesses visible:
@@ -10,7 +12,7 @@ Guesswork is an AI skill that makes those guesses visible:
 2. **During the work:** every new guess goes into a ledger, linked to the code that depends on it.
 3. **At the end:** nothing is finished until every guess is confirmed, changed or knowingly assumed.
 
-> **In progress:** Guesswork checks guesses before the work, tracks them during it, and won't call the task done while any are open. The shareable card arrives next.
+> **Almost there:** Guesswork checks guesses before the work, tracks them during it, won't call the task done while any are open, and draws a shareable card. Tests and a demo arrive next.
 
 ## Install
 
@@ -63,6 +65,8 @@ Guesswork: done
 Worth a look: G2 How money is written in the file (risk 4) used in shop/export.py:31
 ```
 
+It also draws a card like the one above at `.guesswork/card.svg`.
+
 Change your mind later ("G2: write whole pence") and it updates every place that guess is used. Run `/guesswork review` to look back at what was assumed.
 
 Add `.guesswork/` to your `.gitignore` if you don't want to commit the ledger.
@@ -77,7 +81,7 @@ Guesses live in `.guesswork/ledger.md`, in plain Markdown that you can read and 
 - [x] [Guide to 12 common guess types](skills/guesswork/references/guess-types.md) and [how to score them](skills/guesswork/references/scoring.md)
 - [x] Installable skill: check guesses before the work starts
 - [x] Track guesses during and after the work
-- [ ] Shareable guesswork card
+- [x] Shareable guesswork card
 - [ ] Tests, CI and demo
 
 ## Licence

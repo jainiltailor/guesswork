@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img">
+<title>Claude made 6 guesses. 2 needed you. 2 were wrong.</title>
+<desc>Task: Add a button that exports this month's orders as a CSV file</desc>
+<rect width="1200" height="630" fill="#FBFCFE"/>
+<line x1="0" y1="74" x2="1200" y2="74" stroke="#D6E2F0" stroke-width="1.5"/>
+<line x1="0" y1="112" x2="1200" y2="112" stroke="#D6E2F0" stroke-width="1.5"/>
+<line x1="0" y1="150" x2="1200" y2="150" stroke="#D6E2F0" stroke-width="1.5"/>
+<line x1="0" y1="188" x2="1200" y2="188" stroke="#D6E2F0" stroke-width="1.5"/>
+<line x1="0" y1="226" x2="1200" y2="226" stroke="#D6E2F0" stroke-width="1.5"/>
+<line x1="0" y1="264" x2="1200" y2="264" stroke="#D6E2F0" stroke-width="1.5"/>
+<line x1="0" y1="302" x2="1200" y2="302" stroke="#D6E2F0" stroke-width="1.5"/>
+<line x1="0" y1="340" x2="1200" y2="340" stroke="#D6E2F0" stroke-width="1.5"/>
+<line x1="0" y1="378" x2="1200" y2="378" stroke="#D6E2F0" stroke-width="1.5"/>
+<line x1="0" y1="416" x2="1200" y2="416" stroke="#D6E2F0" stroke-width="1.5"/>
+<line x1="0" y1="454" x2="1200" y2="454" stroke="#D6E2F0" stroke-width="1.5"/>
+<line x1="0" y1="492" x2="1200" y2="492" stroke="#D6E2F0" stroke-width="1.5"/>
+<line x1="0" y1="530" x2="1200" y2="530" stroke="#D6E2F0" stroke-width="1.5"/>
+<line x1="0" y1="568" x2="1200" y2="568" stroke="#D6E2F0" stroke-width="1.5"/>
+<line x1="0" y1="606" x2="1200" y2="606" stroke="#D6E2F0" stroke-width="1.5"/>
+<line x1="104" y1="0" x2="104" y2="630" stroke="#E0565B" stroke-width="3"/>
+<text x="140" y="120" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="700" fill="#1E2A44" text-anchor="start">Claude made 6 guesses.</text>
+<text x="140" y="186" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="400" fill="#5E6B85" text-anchor="start">2 needed you. 2 were wrong.</text>
+<rect x="140" y="232" width="46" height="46" rx="8" fill="#E0565B"/>
+<text x="163.0" y="261" font-family="'Cascadia Code', Consolas, 'Courier New', monospace" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">G1</text>
+<rect x="196" y="232" width="46" height="46" rx="8" fill="#E4E9F2"/>
+<text x="219.0" y="261" font-family="'Cascadia Code', Consolas, 'Courier New', monospace" font-size="15" font-weight="700" fill="#1E2A44" text-anchor="middle">G2</text>
+<rect x="252" y="232" width="46" height="46" rx="8" fill="#E4E9F2"/>
+<text x="275.0" y="261" font-family="'Cascadia Code', Consolas, 'Courier New', monospace" font-size="15" font-weight="700" fill="#1E2A44" text-anchor="middle">G3</text>
+<rect x="308" y="232" width="46" height="46" rx="8" fill="#E0565B"/>
+<text x="331.0" y="261" font-family="'Cascadia Code', Consolas, 'Courier New', monospace" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">G4</text>
+<rect x="364" y="232" width="46" height="46" rx="8" fill="#E4E9F2"/>
+<text x="387.0" y="261" font-family="'Cascadia Code', Consolas, 'Courier New', monospace" font-size="15" font-weight="700" fill="#1E2A44" text-anchor="middle">G5</text>
+<rect x="420" y="232" width="46" height="46" rx="8" fill="#E4E9F2"/>
+<text x="443.0" y="261" font-family="'Cascadia Code', Consolas, 'Courier New', monospace" font-size="15" font-weight="700" fill="#1E2A44" text-anchor="middle">G6</text>
+<rect x="140" y="307" width="18" height="18" rx="4" fill="#E0565B"/>
+<text x="168" y="322" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#5E6B85" text-anchor="start">Changed by you</text>
+<rect x="333.93999999999994" y="307" width="18" height="18" rx="4" fill="#E4E9F2"/>
+<text x="361.93999999999994" y="322" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#5E6B85" text-anchor="start">Assumed</text>
+<text x="140" y="414" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#E0565B" text-anchor="start">Caught before it shipped</text>
+<text x="140" y="454" font-family="'Cascadia Code', Consolas, 'Courier New', monospace" font-size="20" font-weight="700" fill="#E0565B" text-anchor="start">G1</text>
+<text x="200" y="454" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="400" fill="#5E6B85" text-anchor="start" text-decoration="line-through">Guessed: "This month" means the calendar month so far, using the UK time zone.</text>
+<text x="200" y="482" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#1E2A44" text-anchor="start">You said: Use the last 30 days, not the calendar month. Finance reconciles on a rolling basis.</text>
+<text x="140" y="520" font-family="'Cascadia Code', Consolas, 'Courier New', monospace" font-size="20" font-weight="700" fill="#E0565B" text-anchor="start">G4</text>
+<text x="200" y="520" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="400" fill="#5E6B85" text-anchor="start" text-decoration="line-through">Guessed: Cancelled orders are left out of the file.</text>
+<text x="200" y="548" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#1E2A44" text-anchor="start">You said: Include them, with a "status" column, so refunds can be matched.</text>
+<text x="140" y="604" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#5E6B85" text-anchor="start">Task: Add a button that exports this month's orders as a CSV file</text>
+<text x="1150" y="604" font-family="'Cascadia Code', Consolas, 'Courier New', monospace" font-size="18" font-weight="500" fill="#5E6B85" text-anchor="end">github.com/jainiltailor/guesswork</text>
+</svg>

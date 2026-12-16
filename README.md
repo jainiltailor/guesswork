@@ -14,12 +14,12 @@ Guesswork is an AI skill that makes those guesses visible:
 
 ## The ledger
 
-Guesses live in `.guesswork/ledger.md`, in plain Markdown that you can read and edit. See the [format](skills/guesswork/references/ledger-format.md) and a [worked example](examples/ledger-example.md), where two of six guesses turned out to be wrong.
+Guesses live in `.guesswork/ledger.md`, in plain Markdown that you can read and edit. See the [format](skills/guesswork/references/ledger-format.md) and a [worked example](examples/ledger-example.md), where the AI asked about only two of its six guesses, and both turned out to be wrong.
 
 ## Roadmap
 
 - [x] Ledger format and example
-- [ ] Guide to common guesses and how to score them
+- [x] [Guide to 12 common guess types](skills/guesswork/references/guess-types.md) and [how to score them](skills/guesswork/references/scoring.md)
 - [ ] Installable skill: check guesses before the work starts
 - [ ] Track guesses during and after the work
 - [ ] Shareable guesswork card

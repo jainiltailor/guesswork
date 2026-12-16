@@ -19,7 +19,7 @@ Started: 2026-12-15 10:02
 - Why: The screen shows "£12.00", but spreadsheets treat the £ sign as text.
 - Cost if wrong: 2
 - Chance wrong: 2
-- Status: CONFIRMED
+- Status: ASSUMED
 - Where: shop/export.py:31
 
 ## G3: Who can use the export
@@ -28,7 +28,7 @@ Started: 2026-12-15 10:02
 - Why: Orders include customer names and addresses, and the other admin pages check this role.
 - Cost if wrong: 3
 - Chance wrong: 1
-- Status: CONFIRMED
+- Status: ASSUMED
 - Where: shop/views.py:72, shop/templates/orders.html:9
 
 ## G4: Cancelled orders

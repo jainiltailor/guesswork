@@ -8,3 +8,6 @@ __pycache__/
 
 # Ledgers written while trying the skill out
 .guesswork/
+
+# Skill ZIP built for releases
+dist/

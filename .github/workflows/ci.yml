@@ -26,8 +26,11 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -v
 
-      - name: Check the example ledger
-        run: python skills/guesswork/scripts/ledger.py check examples/ledger-example.md --final
+      - name: Check PROMPT.md is up to date
+        run: python tools/build_prompt.py --check
 
-      - name: Draw the example card
-        run: python skills/guesswork/scripts/render_card.py examples/ledger-example.md -o /tmp/card.svg --agent Claude
+      - name: Check the example ledger and draw its card
+        run: |
+          python guesswork.py check --final --ledger examples/ledger-example.md
+          python guesswork.py summary --ledger examples/ledger-example.md
+          python guesswork.py card --ledger examples/ledger-example.md -o /tmp/card.svg --agent Claude

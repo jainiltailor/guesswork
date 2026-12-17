@@ -9,7 +9,7 @@ See every guess your AI made, before it costs you.
 
 You ask an AI coding agent to "export this month's orders". It has to guess: calendar month or the last 30 days? Pounds or pence? Include cancelled orders? Most guesses are fine. A few are expensive, and you only find out after the work is done.
 
-Guesswork is an AI skill that makes those guesses visible:
+Guesswork is an AI skill that makes those guesses visible. It works in Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other agents, in any AI chat, and by hand with no AI at all:
 
 1. **Before the work:** it lists the guesses the task needs, ranked by what they'd cost if wrong, each with the default it will use. You only answer the risky ones, usually in one line.
 2. **During the work:** every guess is recorded in a ledger and linked to the code that depends on it.
@@ -19,9 +19,29 @@ In a [real run](docs/demo.md), Guesswork found two gaps that weren't in the requ
 
 ## Install
 
-Guesswork works with Claude Code and other coding agents that support Agent Skills (`SKILL.md`).
+Guesswork uses the open [Agent Skills](https://agentskills.io) format (`SKILL.md`), so the
+same files work in Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and many other
+AI agents.
 
-**macOS or Linux**
+**Any agent, one command.** With [Node.js](https://nodejs.org) installed:
+
+```bash
+npx skills add jainiltailor/guesswork
+```
+
+It asks which of your agents to install it for. Add `-g` to make it available in every project.
+
+**By hand.** Copy the `skills/guesswork` folder into your agent's skills folder, then restart the agent:
+
+| Agent | Skills folder |
+|---|---|
+| Claude Code | `~/.claude/skills/` |
+| Codex | `~/.codex/skills/` |
+| Cursor | `~/.cursor/skills/` |
+| Gemini CLI | `~/.gemini/skills/` |
+| GitHub Copilot | `~/.copilot/skills/` |
+
+For example, for Claude Code on macOS or Linux:
 
 ```bash
 git clone https://github.com/jainiltailor/guesswork.git
@@ -29,15 +49,20 @@ mkdir -p ~/.claude/skills
 cp -r guesswork/skills/guesswork ~/.claude/skills/
 ```
 
-**Windows (PowerShell)**
+On Windows, in PowerShell:
 
 ```powershell
 git clone https://github.com/jainiltailor/guesswork.git
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse guesswork\skills\guesswork "$HOME\.claude\skills\"
+Copy-Item -Recurse -Force guesswork\skills\guesswork "$HOME\.claude\skills\"
 ```
 
-Restart Claude Code after installing.
+**Claude apps.** Download `guesswork-skill.zip` from the
+[latest release](https://github.com/jainiltailor/guesswork/releases/latest) and add it as a
+skill in Claude's settings.
+
+No agent? Guesswork also works [in any AI chat](#use-it-in-any-ai-chat) and
+[without AI](#use-it-without-ai).
 
 ## Use it
 
@@ -70,6 +95,35 @@ Card: .guesswork/card.svg (opens in any browser)
 ```
 
 Changed your mind? Say "G2: write whole pence", and it updates every place that guess is used and reruns your tests. Run `/guesswork review` any time to look back at what was assumed.
+
+## Use it in any AI chat
+
+No skills support? [PROMPT.md](PROMPT.md) is the whole skill in one file. Paste it into
+ChatGPT, Gemini, Copilot, Claude or any other AI chat, or upload it, then ask: "Guesswork: add a CSV export of this month's orders."
+
+The chat does the thinking and keeps the ledger in its replies. Save it as `.guesswork/ledger.md`, then check it and draw the card with the command-line tool below. `python guesswork.py prompt` prints the same file.
+
+## Use it without AI
+
+The ledger works the same whether a person or an AI fills it in, so you can run a guess
+check by hand, for example in a planning meeting or before a code review. Download this
+repository (**Code**, then **Download ZIP**), unzip it, and run it with Python 3.9 or
+newer. Nothing to install.
+
+```
+python guesswork.py new "Export this month's orders"
+python guesswork.py types                  # the 12 kinds of guess to look for
+python guesswork.py add "Which month" --guess "Calendar month, UTC" --why "The request says this month" --cost 3 --chance 2
+python guesswork.py ask                    # what needs an answer, riskiest first
+python guesswork.py answer G1 "last 30 days"
+python guesswork.py where G1 shop/export.py:18
+python guesswork.py check --final          # fails while any guess is OPEN
+python guesswork.py card                   # draws .guesswork/card.svg
+```
+
+`add` works out whether a guess is risky enough to ask about, using the same
+[scoring rules](skills/guesswork/references/scoring.md) as the skill. Use `python3` if
+`python` is not found.
 
 ## How it decides what to ask
 
